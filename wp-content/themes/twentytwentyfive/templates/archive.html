@@ -1,9 +1,14 @@
 <!-- wp:template-part {"slug":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--60)">
-	<!-- wp:query-title {"type":"archive"} /-->
-	 <!-- wp:term-description /-->
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group">
+	<!-- wp:group {"tagName":"section","className":"sdm-archive-hero","layout":{"type":"default"}} -->
+	<section class="wp-block-group sdm-archive-hero">
+		<!-- wp:html --><div class="sdm-aurora" aria-hidden="true"><span></span><span></span><span></span></div>[sdm_breadcrumbs]<!-- /wp:html -->
+		<!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+		<!-- wp:term-description /-->
+	</section>
+	<!-- /wp:group -->
 	<!-- wp:pattern {"slug":"twentytwentyfive/template-query-loop"} /-->
 </main>
 <!-- /wp:group -->

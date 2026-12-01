@@ -1,11 +1,15 @@
 <!-- wp:template-part {"slug":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--60)">
-	<!-- wp:query-title {"type":"search"} /-->
-	<!-- wp:pattern {"slug":"twentytwentyfive/hidden-search"} /-->
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group">
+	<!-- wp:group {"tagName":"section","className":"sdm-archive-hero","layout":{"type":"default"}} -->
+	<section class="wp-block-group sdm-archive-hero">
+		<!-- wp:html --><div class="sdm-aurora" aria-hidden="true"><span></span><span></span><span></span></div><!-- /wp:html -->
+		<!-- wp:query-title {"type":"search"} /-->
+		<!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Search SEO guides…","buttonText":"Search"} /-->
+	</section>
+	<!-- /wp:group -->
 	<!-- wp:pattern {"slug":"twentytwentyfive/template-query-loop"} /-->
-	<!-- wp:pattern {"slug":"twentytwentyfive/more-posts"} /-->
 </main>
 <!-- /wp:group -->
 

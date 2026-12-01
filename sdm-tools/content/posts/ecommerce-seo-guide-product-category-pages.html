@@ -1,0 +1,155 @@
+<!--SDM-META
+{
+  "title": "Ecommerce SEO Guide: Optimise Product & Category Pages",
+  "slug": "ecommerce-seo-guide-product-category-pages",
+  "category": "technical-seo",
+  "focus_keyword": "ecommerce seo",
+  "excerpt": "Ecommerce SEO for Shopify and WooCommerce: site structure, category and product pages, faceted navigation, Product schema and Merchant Center free listings",
+  "image_headline": "Turn Store Pages Into Rankings",
+  "image_kicker": "ECOMMERCE SEO",
+  "image_alt": "Ecommerce SEO guide diagram showing category page, product page, filters and Google Shopping free listings",
+  "tags": ["Ecommerce SEO", "Shopify SEO", "WooCommerce SEO", "Product Schema", "Google Merchant Center", "Faceted Navigation"],
+  "faq": [
+    {"q": "Should category pages or product pages be my SEO priority?", "a": "For most stores, category pages deserve the first effort because they target broader, higher-volume searches like 'men's running shoes'. Product pages then capture specific, high-intent searches such as model names and SKUs."},
+    {"q": "What should I do with out-of-stock product pages?", "a": "If the product is coming back, keep the page live, mark it out of stock in your structured data and suggest alternatives. If it is gone for good, redirect it to the closest replacement or relevant category, or return a 404 or 410 if nothing relevant exists."},
+    {"q": "Are Google Shopping listings free?", "a": "Yes. Google Merchant Center lets you show products in free listings across Google surfaces, including the Shopping tab, alongside paid Shopping ads. You need a Merchant Center account, a verified website and product data that follows Google's policies."},
+    {"q": "Should filter pages be indexed?", "a": "Only filter combinations that match real searches, such as a colour plus a product type, deserve indexing as curated pages. Most other filter and sort combinations should be kept out of the crawl, for example with robots.txt rules."},
+    {"q": "Can I copy product descriptions from the manufacturer?", "a": "You can, but every other retailer selling the same item likely did too, so the page adds little unique value. Write at least a unique summary, key benefits and usage details, and add your own photos and reviews."}
+  ]
+}
+SDM-META-->
+<p class="lead">Ecommerce SEO is the work of getting your category and product pages to rank in Google, and to appear in free Shopping listings, for the searches your buyers actually make. It rests on four pillars: a clean site architecture, genuinely useful category and product pages, controlled crawling of filters and variants, and accurate product data through structured data and Merchant Center.</p>
+
+<div class="sdm-key-takeaways">
+<h2>Key Takeaways</h2>
+<ul>
+<li>Category pages usually carry the biggest SEO opportunity; treat them as landing pages, not just product grids.</li>
+<li>Faceted navigation can generate a huge number of near-duplicate URLs; decide deliberately which filters deserve indexing.</li>
+<li>Out-of-stock and discontinued products need different handling: keep the first, redirect or retire the second.</li>
+<li>Product structured data plus a Merchant Center feed make your products eligible for richer results and free listings.</li>
+<li>Genuine reviews add unique content and trust; fake or gated reviews create legal and policy risk.</li>
+</ul>
+</div>
+
+<h2 id="site-architecture">Build a Shallow, Logical Site Architecture</h2>
+<p>Search engines and shoppers should be able to reach any product from the homepage in a few clicks, through a hierarchy that mirrors how people shop.</p>
+<p>A typical structure looks like this: Home → Category (Women's Ethnic Wear) → Subcategory (Kurtas) → Product (Cotton Block-Print Kurta). Each level should be a real, linkable page with its own purpose.</p>
+<ol>
+<li><strong>Map categories to search demand.</strong> Use keyword research to confirm that people search for each category name. "Kurtas for women" is a category; "new arrivals summer drop 3" is not. Our <a href="/keyword-research-low-competition-keywords-guide/">keyword research guide</a> shows how to find these terms.</li>
+<li><strong>Keep URLs short and readable.</strong> <code>/women/kurtas/</code> beats <code>/index.php?cat=47&amp;sub=12</code>.</li>
+<li><strong>Use breadcrumbs</strong> on every category and product page, with BreadcrumbList structured data, so both users and Google understand the hierarchy.</li>
+<li><strong>Link with plain HTML anchors.</strong> Menus, filters and "load more" buttons that rely only on JavaScript click events can hide pages from crawlers. Make sure each important page is reachable via an <code>&lt;a href&gt;</code> link.</li>
+<li><strong>Avoid orphan products.</strong> Every product should belong to at least one category and appear in your XML sitemap.</li>
+</ol>
+
+<h2 id="category-pages">Make Category Pages Worth Ranking</h2>
+<p>A category page that's just a grid of products with a heading gives Google little reason to prefer it over the hundred other stores selling similar items. Turn it into a genuine landing page.</p>
+<h3>Category page checklist</h3>
+<ul>
+<li>A title tag and H1 that match the main search term ("Women's Cotton Kurtas" rather than "Collection 4").</li>
+<li>A short intro above or near the grid (two or three sentences) that helps shoppers choose, not a block of keywords.</li>
+<li>A buying-guide section lower on the page: sizing advice, fabric comparisons, care tips, or how to choose between options.</li>
+<li>Internal links to closely related subcategories and popular filtered views ("Kurta sets", "Plus-size kurtas").</li>
+<li>Products sorted to show bestsellers and in-stock items first.</li>
+<li>A handful of FAQs answering real pre-purchase questions (shipping times, returns, sizing).</li>
+</ul>
+<h3>Pagination done right</h3>
+<p>Large categories span multiple pages. Google no longer uses <code>rel="next"</code> and <code>rel="prev"</code> as indexing signals, so focus on fundamentals: give each page its own URL (for example <code>?page=2</code>), link pages sequentially with normal links, and let each paginated page use a self-referencing canonical rather than pointing all of them to page one. If you use infinite scroll or a "load more" button, make sure crawlable paginated URLs still exist behind it.</p>
+
+<h2 id="product-pages">Optimise Product Pages for Search and Sales</h2>
+<p>Product pages target specific, high-intent searches: brand plus model, product type plus attribute, sometimes SKU or part numbers. They convert well, so small improvements pay off.</p>
+<ul>
+<li><strong>Unique descriptions.</strong> Manufacturer copy is duplicated across every reseller. Write your own summary, list benefits in plain language, and add details buyers ask about: dimensions, materials, compatibility, what's in the box.</li>
+<li><strong>Descriptive titles.</strong> Include brand, product type and key attributes: "Prestige Svachh 5L Aluminium Pressure Cooker" beats "Svachh Cooker".</li>
+<li><strong>Original images</strong> from several angles with descriptive file names and alt text. Lifestyle shots help shoppers and differentiate you from listings that reuse the same stock photos.</li>
+<li><strong>Visible key info:</strong> price, stock status, delivery estimate and return policy near the buy button.</li>
+<li><strong>Variants handled cleanly.</strong> If sizes or colours share one page, use one URL with a selector. If each colour has its own URL because people search for colours separately, give each a distinct title, images and description.</li>
+</ul>
+
+<h3>Handling out-of-stock and discontinued products</h3>
+<table>
+<thead>
+<tr><th>Situation</th><th>What to do with the URL</th><th>Why</th></tr>
+</thead>
+<tbody>
+<tr><td>Temporarily out of stock</td><td>Keep the page live (200), set availability to out of stock, show alternatives and a back-in-stock alert</td><td>Preserves rankings and links for when stock returns</td></tr>
+<tr><td>Discontinued, with a direct replacement</td><td>301 redirect to the new model</td><td>Passes signals and sends shoppers somewhere useful</td></tr>
+<tr><td>Discontinued, no replacement, page has links or traffic</td><td>301 to the most relevant category, or keep as an informational page linking to alternatives</td><td>Keeps value without misleading shoppers</td></tr>
+<tr><td>Discontinued, no replacement, no value</td><td>Return 404 or 410</td><td>Cleanly removes it; mass-redirecting everything to the homepage can be treated as a soft 404</td></tr>
+</tbody>
+</table>
+
+<h2 id="faceted-navigation">Control Faceted Navigation and Duplicate URLs</h2>
+<p>Filters for size, colour, price, brand and sort order are great for shoppers but can create an almost endless number of URL combinations. Crawlers waste time on them, and near-duplicates dilute signals. Google's own <a href="https://developers.google.com/search/docs/specialty/ecommerce" target="_blank" rel="noopener">ecommerce SEO documentation</a> addresses this directly.</p>
+
+<h3>Decide which filter pages earn indexing</h3>
+<p>Ask one question per filter: do people search for this combination? "Black kurta" or "Nike running shoes" probably yes. "Size M, sort by price ascending, under ₹1,500, cotton, page 3" no.</p>
+
+<table>
+<thead>
+<tr><th>Method</th><th>What it does</th><th>Best used for</th><th>Watch out for</th></tr>
+</thead>
+<tbody>
+<tr><td>Curated, indexable filter page</td><td>Static, crawlable URL with unique title, H1 and intro</td><td>High-demand combinations (brand + type, colour + type)</td><td>Needs real content, not just a filtered grid</td></tr>
+<tr><td>robots.txt disallow on filter parameters</td><td>Stops crawling of matching URLs</td><td>Sort orders, price ranges, multi-select combinations</td><td>Blocked URLs can still be indexed without content if linked; Google can't see tags on them</td></tr>
+<tr><td>rel="canonical" to the main category</td><td>Hints which version should be indexed</td><td>Small sets of near-duplicates</td><td>A hint, not a directive; crawling still happens</td></tr>
+<tr><td>noindex meta tag</td><td>Keeps the page out of the index</td><td>Pages users need but searchers don't</td><td>Google must crawl it to see the tag, so crawl waste remains</td></tr>
+</tbody>
+</table>
+
+<p>Other good habits: keep filter parameters in a consistent order, use a standard separator like <code>&amp;</code>, return a 404 for filter combinations with no products, and don't include filtered URLs in your XML sitemap unless they're curated landing pages. For crawl budget at scale, see our <a href="/technical-seo-core-web-vitals-inp-crawl-budget-checklist-2026/">technical SEO and crawl budget checklist</a>.</p>
+
+<blockquote class="sdm-pro-tip"><p><strong>Pro tip:</strong> Run a crawl of your store with a desktop crawler and sort URLs by parameter. If the crawler finds many times more URLs than you have products and categories, your filters are leaking. Fix that before writing a single new product description.</p></blockquote>
+
+<h2 id="product-schema-merchant-center">Product Schema, Merchant Listings and Free Shopping Listings</h2>
+<h3>Product structured data</h3>
+<p>Google supports Product markup for two kinds of experiences: product snippets (ratings, price and availability in regular results) and merchant listing experiences (richer shopping displays for pages where the product can be bought). For merchant listings, the essentials are the product name, image and an Offer with price and currency. Recommended properties include availability, brand, GTIN or other identifiers, condition, shipping details, return policy, and ratings and reviews if you show them on the page.</p>
+<ul>
+<li>Markup must match what's visible on the page. A price in schema that differs from the displayed price is a common error.</li>
+<li>Update availability in markup automatically when stock changes.</li>
+<li>Validate with the Rich Results Test, then monitor the Merchant listings and Product snippets reports in Search Console.</li>
+</ul>
+<p>Full property lists are in <a href="https://developers.google.com/search/docs/appearance/structured-data/product" target="_blank" rel="noopener">Google's Product structured data documentation</a>, and our <a href="/schema-markup-structured-data-guide/">schema markup guide</a> explains how to implement and test structured data generally.</p>
+
+<h3>Google Merchant Center free listings</h3>
+<p>Since 2020, Google has let merchants show products in free listings across Google surfaces, including the Shopping tab. Setting it up is one of the highest-leverage free tasks for a store:</p>
+<ol>
+<li>Create a Merchant Center account and verify and claim your website.</li>
+<li>Add business details, shipping settings and a return policy. Make sure your site clearly displays contact information, returns and refund policies.</li>
+<li>Connect your product data. Shopify stores can use the Google &amp; YouTube app; WooCommerce stores can use Google's official extension (Google for WooCommerce). Both sync products automatically.</li>
+<li>Fix disapprovals in the Products diagnostics: missing GTINs, image issues and price mismatches are common.</li>
+<li>Keep the feed, structured data and visible page in agreement on price and availability.</li>
+</ol>
+
+<h2 id="product-reviews">Earn Genuine Product Reviews</h2>
+<p>Reviews add fresh, unique text to product pages, answer objections in buyers' own words and can make products eligible for review stars in results and Shopping.</p>
+<ul>
+<li>Send a review request by email or WhatsApp a few days after delivery, when the customer has actually used the product.</li>
+<li>Ask every customer, not only happy ones. Filtering who gets asked (review gating) misrepresents the product.</li>
+<li>Show negative reviews and reply to them helpfully; a mix of ratings looks more credible than a wall of five stars.</li>
+<li>Never buy, write or incentivise fake reviews. Regulators have tightened rules here, including the US FTC's rule on fake reviews and India's IS 19000:2022 standard on online consumer reviews, and Google's policies prohibit misleading review content.</li>
+<li>Consider the free Google Customer Reviews program if you sell through Merchant Center.</li>
+</ul>
+
+<h2 id="shopify-woocommerce">Platform Notes: Shopify vs WooCommerce</h2>
+<p>Both platforms can rank well. Each has its own quirks:</p>
+<ul>
+<li><strong>Shopify</strong> uses fixed URL patterns (<code>/collections/</code>, <code>/products/</code>). Many themes link to products through collection paths like <code>/collections/kurtas/products/blue-kurta</code>, which canonicalise to <code>/products/blue-kurta</code>. Editing the theme to link straight to the canonical product URL keeps signals consolidated. Shopify's default robots.txt already blocks many filter and sort parameters, and you can customise it with a <code>robots.txt.liquid</code> template.</li>
+<li><strong>WooCommerce</strong> on WordPress gives you full control of URLs, templates and plugins. It outputs basic Product structured data by default, and SEO plugins such as Yoast or Rank Math extend it. Watch for indexable <code>?orderby=</code> sort URLs, attribute archives and tag archives with thin content, and keep hosting fast enough for good Core Web Vitals.</li>
+</ul>
+<p>Whichever you use, run through our <a href="/on-page-seo-checklist/">on-page SEO checklist</a> for your top ten category pages before anything else.</p>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<h3>Should category pages or product pages be my SEO priority?</h3>
+<p>For most stores, category pages deserve the first effort because they target broader, higher-volume searches like "men's running shoes". Product pages then capture specific, high-intent searches such as model names and SKUs.</p>
+<h3>What should I do with out-of-stock product pages?</h3>
+<p>If the product is coming back, keep the page live, mark it out of stock in your structured data and suggest alternatives. If it is gone for good, redirect it to the closest replacement or relevant category, or return a 404 or 410 if nothing relevant exists.</p>
+<h3>Are Google Shopping listings free?</h3>
+<p>Yes. Google Merchant Center lets you show products in free listings across Google surfaces, including the Shopping tab, alongside paid Shopping ads. You need a Merchant Center account, a verified website and product data that follows Google's policies.</p>
+<h3>Should filter pages be indexed?</h3>
+<p>Only filter combinations that match real searches, such as a colour plus a product type, deserve indexing as curated pages. Most other filter and sort combinations should be kept out of the crawl, for example with robots.txt rules.</p>
+<h3>Can I copy product descriptions from the manufacturer?</h3>
+<p>You can, but every other retailer selling the same item likely did too, so the page adds little unique value. Write at least a unique summary, key benefits and usage details, and add your own photos and reviews.</p>
+
+<h2 id="conclusion">Conclusion: Fix the Foundation, Then Scale</h2>
+<p>Ecommerce SEO rewards stores that are easy to crawl, honest in their data and genuinely helpful on every page. Start this week by auditing your filters for URL leaks, then upgrade your five most important category pages with real buying guidance, and finally connect Merchant Center to unlock free listings. Once the foundation is solid, every new product you add has a far better chance of being found.</p>

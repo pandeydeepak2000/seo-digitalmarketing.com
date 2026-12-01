@@ -4,3 +4,9 @@ error_log
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Local/dev only
+.claude/
+wp-content/uploads/20*/
+# IndexNow key file is generated on the server by sdm-tools/publish-posts.php
+/[0-9a-f]*.txt

@@ -1,25 +1,31 @@
 <!-- wp:template-part {"slug":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"tbt-single-main","layout":{"type":"constrained","contentSize":"880px","wideSize":"1100px"}} -->
-<main class="wp-block-group tbt-single-main">
+<!-- wp:group {"tagName":"main","className":"sdm-single","layout":{"type":"default"}} -->
+<main class="wp-block-group sdm-single">
 
-	<!-- wp:post-terms {"term":"category","className":"tbt-single-category"} /-->
+	<!-- wp:group {"tagName":"section","className":"sdm-single-hero","layout":{"type":"default"}} -->
+	<section class="wp-block-group sdm-single-hero">
+		<!-- wp:html -->[sdm_breadcrumbs]<!-- /wp:html -->
+		<!-- wp:post-terms {"term":"category"} /-->
+		<!-- wp:post-title {"level":1} /-->
+		<!-- wp:html -->[sdm_post_meta]<!-- /wp:html -->
+	</section>
+	<!-- /wp:group -->
 
-	<!-- wp:post-title {"level":1,"className":"tbt-single-title"} /-->
+	<!-- wp:post-featured-image {"aspectRatio":"16/9","sizeSlug":"full","className":"sdm-single-featured"} /-->
 
-	<!-- wp:group {"className":"tbt-single-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
-	<div class="wp-block-group tbt-single-meta">
-		<!-- wp:post-author-name {"isLink":false,"className":"tbt-author-badge"} /-->
-		<!-- wp:post-date {"format":"F j, Y","className":"tbt-date-badge"} /-->
+	<!-- wp:group {"className":"sdm-single-layout","layout":{"type":"default"}} -->
+	<div class="wp-block-group sdm-single-layout">
+		<!-- wp:html --><aside class="sdm-toc-wrap"></aside><!-- /wp:html -->
+		<!-- wp:post-content {"className":"sdm-article","layout":{"type":"default"}} /-->
+		<!-- wp:html --><div class="sdm-share-wrap">[sdm_share]</div><!-- /wp:html -->
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:post-featured-image {"aspectRatio":"16/9","className":"tbt-single-featured-image"} /-->
+	<!-- wp:html --><div class="sdm-after">[sdm_author_box][sdm_related][sdm_cta]</div><!-- /wp:html -->
 
-	<!-- wp:post-content {"className":"tbt-single-content"} /-->
-
-	<!-- wp:group {"className":"tbt-article-footer","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group tbt-article-footer">
+	<!-- wp:group {"className":"sdm-post-nav","layout":{"type":"default"}} -->
+	<div class="wp-block-group sdm-post-nav">
 		<!-- wp:pattern {"slug":"twentytwentyfive/post-navigation"} /-->
 	</div>
 	<!-- /wp:group -->

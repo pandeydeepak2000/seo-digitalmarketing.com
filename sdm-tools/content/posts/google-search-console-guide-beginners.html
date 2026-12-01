@@ -1,0 +1,168 @@
+<!--SDM-META
+{
+  "title": "Google Search Console Guide for Beginners: Setup to Weekly Routine",
+  "slug": "google-search-console-guide-beginners",
+  "category": "technical-seo",
+  "focus_keyword": "google search console guide",
+  "excerpt": "A practical Google Search Console guide: verify your site, submit sitemaps, find page-2 keywords, fix indexing errors and build a 30-minute weekly routine.",
+  "image_headline": "Master Search Console in a Week",
+  "image_kicker": "SEARCH CONSOLE",
+  "image_alt": "Google Search Console guide for beginners showing the Performance and Page indexing reports",
+  "tags": ["Google Search Console", "Technical SEO", "Indexing", "Sitemaps", "Core Web Vitals", "SEO Tools"],
+  "faq": [
+    {"q": "Should I choose a Domain property or a URL-prefix property?", "a": "Choose a Domain property if you can add a DNS TXT record, because it covers every subdomain and both http and https in one view. Add URL-prefix properties later if you want a focused view of one section, such as a blog folder."},
+    {"q": "How long does Search Console take to show data?", "a": "Verification is instant, but reports fill in gradually after you add a new property. Expect a few days before the Performance report is useful, and longer for reports like Core Web Vitals that depend on real-user data."},
+    {"q": "What does Crawled - currently not indexed mean?", "a": "Google fetched the page but decided not to add it to the index for now. It is usually a quality or duplication signal, so improve the page, strengthen internal links to it, or merge it with a stronger page instead of repeatedly requesting indexing."},
+    {"q": "Does clicking Request Indexing guarantee my page will be indexed?", "a": "No. Request Indexing only asks Google to recrawl the URL sooner. Google still decides whether the page is worth indexing, and there is a daily quota on requests."},
+    {"q": "Is Search Console data the same as Google Analytics data?", "a": "No. Search Console reports what happens in Google Search before the click, such as impressions, clicks and position, while Google Analytics reports what visitors do on your site. The numbers will not match exactly because they measure different things."}
+  ]
+}
+SDM-META-->
+<p class="lead">Google Search Console is the free tool Google gives every site owner to see how their pages appear in Google Search, which queries bring clicks, and which pages Google cannot or will not index. This Google Search Console guide walks you through setup, the five reports that matter most, and a 30-minute weekly routine that turns the data into ranking gains.</p>
+
+<div class="sdm-key-takeaways">
+<h2>Key Takeaways</h2>
+<ul>
+<li>Verify a <strong>Domain property</strong> via DNS if you can; it captures every subdomain and protocol in one place.</li>
+<li>The Performance report is a goldmine of <strong>page-2 keywords</strong> (average position roughly 8–20) that you can push onto page one with on-page updates.</li>
+<li>"Crawled – currently not indexed" and "Discovered – currently not indexed" are usually quality, internal-linking or crawl-priority problems, not technical bugs.</li>
+<li>URL Inspection shows exactly how Google sees one page, including the canonical it chose and whether the page is on Google.</li>
+<li>A fixed weekly routine beats occasional deep dives: check coverage, find opportunities, ship one fix.</li>
+</ul>
+</div>
+
+<h2 id="what-search-console-does">What Search Console Does (and What It Doesn't)</h2>
+<p>Search Console shows which queries triggered your pages, impressions, clicks, average position, and whether Google could crawl and index each URL. It also flags manual actions, security issues and structured data errors. It does not show what visitors did after arriving (that is Google Analytics), competitors' data or search volumes. Think of it as a diagnostic panel for your own site in Google, not a full SEO suite.</p>
+<p>If you are new to SEO in general, pair this guide with our <a href="/on-page-seo-checklist/">on-page SEO checklist</a> so you know what to change once Search Console points you at a page.</p>
+
+<h2 id="verify-your-property">Step 1: Add and Verify Your Property</h2>
+<p>Go to Search Console, sign in with the Google account you want as the owner, and click "Add property". You will be asked to choose between two property types.</p>
+
+<h3>Domain vs URL-prefix: which to pick</h3>
+<table>
+<thead>
+<tr><th>Feature</th><th>Domain property</th><th>URL-prefix property</th></tr>
+</thead>
+<tbody>
+<tr><td>What it covers</td><td>All subdomains (www, blog, shop) and both http and https</td><td>Only URLs that start with the exact prefix you enter</td></tr>
+<tr><td>Verification method</td><td>DNS record only (TXT or CNAME)</td><td>HTML file, meta tag, Google Analytics, Google Tag Manager or DNS</td></tr>
+<tr><td>Best for</td><td>The main, complete view of a site</td><td>Focused views of a folder or when you cannot edit DNS</td></tr>
+<tr><td>Typical gotcha</td><td>Needs access to your domain registrar or DNS host</td><td>Missing data if you enter http instead of https, or skip www</td></tr>
+</tbody>
+</table>
+
+<h3>Verifying a Domain property</h3>
+<ol>
+<li>Enter your bare domain, for example <code>example.com</code>, with no https or www.</li>
+<li>Copy the TXT record Search Console shows you.</li>
+<li>Log in to wherever your DNS is managed (your registrar, Cloudflare, or your hosting cPanel's Zone Editor) and add a new TXT record on the root host (often shown as <code>@</code>) with that value.</li>
+<li>Return to Search Console and click Verify. DNS changes can take time to propagate; if it fails, wait and try again later.</li>
+</ol>
+<p>Leave the TXT record in place permanently, and add your developer or agency under Settings, Users and permissions, instead of sharing your login.</p>
+<p>Google's official walkthrough is in the <a href="https://support.google.com/webmasters/answer/9008080" target="_blank" rel="noopener">Search Console Help article on verifying site ownership</a>.</p>
+
+<h2 id="submit-sitemap">Step 2: Submit Your XML Sitemap</h2>
+<p>A sitemap lists the URLs you want Google to know about. Yoast and Rank Math create <code>/sitemap_index.xml</code>, WordPress core creates <code>/wp-sitemap.xml</code>, and Shopify creates <code>/sitemap.xml</code>.</p>
+<ol>
+<li>Open your sitemap URL in a browser to confirm it loads and lists real, indexable pages.</li>
+<li>In Search Console, open Sitemaps in the left menu.</li>
+<li>Enter the sitemap path and click Submit.</li>
+<li>Check back after a few days. Status should read "Success", with a count of discovered pages.</li>
+</ol>
+<p>A sitemap helps discovery but does not force indexing. Include only canonical URLs that return a 200 status and are not noindexed, and reference the sitemap in <code>robots.txt</code> with a <code>Sitemap:</code> line so other search engines find it too.</p>
+
+<h2 id="performance-report">Step 3: Mine the Performance Report</h2>
+<p>The Performance report (Search results) is where most of your wins will come from. It shows clicks, impressions, click-through rate (CTR) and average position, broken down by query, page, country, device, search appearance and date. It stores up to 16 months of data.</p>
+
+<h3>Find page-2 keywords to push</h3>
+<p>Pages sitting just below the top results already have Google's partial trust. Small, focused improvements can move them up. Here is how to find them:</p>
+<ol>
+<li>Set the date range to the last 3 months and tick all four metrics.</li>
+<li>Open the Queries tab and sort by Impressions.</li>
+<li>Add a filter: Position greater than 8. Then mentally (or in an export) ignore anything above 20.</li>
+<li>Click a promising query, switch to the Pages tab, and note which URL ranks for it.</li>
+<li>On that page, check whether the query (or a close variant) appears in the title, H1, an H2 and the first paragraph. Add a section that directly answers the query if it is missing.</li>
+<li>Add two or three internal links to that page from related posts, using descriptive anchor text.</li>
+<li>Annotate the date you made the change and compare the same query 4–6 weeks later.</li>
+</ol>
+<p>Example: a Pune-based CA firm notices its "GST registration process" guide shows up for "GST registration documents required for proprietorship" at an average position of 13. Adding a labelled proprietorship checklist, linked from their services page, beats writing a new article.</p>
+<p>For a deeper method of choosing which terms to target in the first place, see our <a href="/keyword-research-low-competition-keywords-guide/">low-competition keyword research guide</a>.</p>
+
+<h3>Fix low-CTR pages</h3>
+<p>High impressions, a top-5 position and a CTR weaker than your other pages at similar positions signal a snippet problem, not a ranking problem.</p>
+<ul>
+<li>Rewrite the title tag to match the dominant query wording and promise a clear outcome.</li>
+<li>Add a specific benefit or qualifier: a year, a price range, "step-by-step", "free template", or a location.</li>
+<li>Rewrite the meta description as a short pitch. Google may rewrite it, but a strong one is used often.</li>
+<li>Check whether a rich result (FAQ, review stars, video) is taking attention away, and whether your page is eligible for one through structured data.</li>
+</ul>
+
+<blockquote class="sdm-pro-tip"><p><strong>Pro tip:</strong> Use the Compare option in the date filter to compare the 28 days after a title change with the 28 days before it, filtered to that single page. It is the fastest honest test of a rewrite, though seasonality can skew it.</p></blockquote>
+
+<p>Note that tables show a maximum of 1,000 rows and very rare queries are hidden for privacy, so use Looker Studio or the API if you need more.</p>
+
+<h2 id="page-indexing-report">Step 4: Read the Page Indexing Report Without Panicking</h2>
+<p>The Page indexing report splits known URLs into "Indexed" and "Not indexed", with a reason for each group. A large "Not indexed" number is normal, since every site has redirects and duplicates. What matters is whether pages you <em>want</em> in Google are on the wrong side.</p>
+
+<table>
+<thead>
+<tr><th>Status</th><th>What it usually means</th><th>What to do</th></tr>
+</thead>
+<tbody>
+<tr><td>Crawled – currently not indexed</td><td>Google fetched the page but chose not to index it yet</td><td>Improve depth and uniqueness, add internal links, or merge into a stronger page</td></tr>
+<tr><td>Discovered – currently not indexed</td><td>Google knows the URL but has not crawled it yet</td><td>Link to it from important pages, check server speed, reduce low-value URLs competing for crawl</td></tr>
+<tr><td>Duplicate without user-selected canonical</td><td>Google sees it as a copy and no canonical is declared</td><td>Add a canonical tag to the preferred version</td></tr>
+<tr><td>Duplicate, Google chose different canonical than user</td><td>Google ignored your canonical hint</td><td>Make content clearly distinct, or align canonical, internal links and sitemap on one URL</td></tr>
+<tr><td>Excluded by 'noindex' tag</td><td>You or a plugin told Google not to index it</td><td>Confirm it is intentional; remove noindex from pages that should rank</td></tr>
+<tr><td>Soft 404</td><td>The page returns 200 but looks empty or like an error</td><td>Add real content, or return a proper 404/410 or redirect</td></tr>
+<tr><td>Blocked by robots.txt</td><td>Crawling disallowed</td><td>Check your robots.txt rules aren't blocking important sections</td></tr>
+</tbody>
+</table>
+
+<h3>Fixing "Crawled – currently not indexed"</h3>
+<p>Requesting indexing repeatedly rarely helps. Ask whether the page offers something already-indexed pages don't. Common culprits are thin tag pages, near-identical location pages and auto-generated content. Improve the page substantially, 301 it into a related page, or noindex it.</p>
+
+<h3>Fixing "Discovered – currently not indexed"</h3>
+<p>This status points to crawl priority. Google found the URL, often through a sitemap, but hasn't spent the effort to fetch it. Large sites with many low-value URLs see this most. Strengthen internal links from your homepage and hub pages, make sure your server responds quickly, and prune URL bloat. Our <a href="/technical-seo-core-web-vitals-inp-crawl-budget-checklist-2026/">technical SEO and crawl budget checklist</a> goes deeper on this.</p>
+
+<h2 id="url-inspection">Step 5: Use URL Inspection Like a Detective</h2>
+<p>Paste any URL into the search bar at the top of Search Console. URL Inspection shows whether it is on Google, when it was last crawled, the user-declared and Google-selected canonicals, and enhancements such as breadcrumbs.</p>
+<ul>
+<li><strong>Test live URL</strong> fetches the page now; "View tested page" shows rendered HTML and a screenshot, confirming Google sees JavaScript-loaded content.</li>
+<li><strong>Request indexing</strong> asks for a sooner recrawl. Use it for important new or updated pages only; it has a daily limit and guarantees nothing.</li>
+<li><strong>Canonical mismatch</strong> is the most valuable thing to spot. If Google picked a different canonical, the page you care about may not be the one that ranks.</li>
+</ul>
+
+<h2 id="core-web-vitals-report">Step 6: Check Core Web Vitals and Links</h2>
+<h3>Core Web Vitals report</h3>
+<p>This report groups your URLs into Good, Needs improvement and Poor for mobile and desktop, based on real-user data from the Chrome UX Report. The three metrics are Largest Contentful Paint (LCP), Interaction to Next Paint (INP) and Cumulative Layout Shift (CLS). Google's "good" thresholds are an LCP of 2.5 seconds or less, an INP of 200 milliseconds or less and a CLS of 0.1 or less.</p>
+<p>Low-traffic sites may see "Not enough data"; test key templates with PageSpeed Insights instead. Issues are grouped by similar pages, so fixing one template can fix hundreds of URLs. After deploying a fix, click "Validate fix".</p>
+
+<h3>Links report</h3>
+<p>The Links report shows top linked pages, top linking sites and top linking text. Use it to make sure your most-linked pages pass visitors on to money pages, to spot important pages with few internal links, and to see which sites already link to you, a starting point for outreach like the approach in our <a href="/white-hat-link-building-tier-1-editorial-backlinks-case-study/">editorial link building case study</a>. It is a sample, not a complete backlink count.</p>
+
+<h2 id="weekly-routine">A 30-Minute Weekly Search Console Routine</h2>
+<p>Consistency matters more than intensity. Block the same 30 minutes every week and run this checklist:</p>
+<ol>
+<li><strong>Minutes 0–5: Health check.</strong> Look at Overview for new messages, manual actions or security issues. Glance at the Page indexing chart for sudden drops in indexed pages.</li>
+<li><strong>Minutes 5–10: Indexing of new content.</strong> Inspect anything you published last week. If it's not indexed yet, check internal links to it before requesting indexing.</li>
+<li><strong>Minutes 10–20: One opportunity.</strong> Pull one page-2 query or one low-CTR page from the Performance report and write down the exact change you'll make.</li>
+<li><strong>Minutes 20–25: Trend check.</strong> Compare the last 28 days with the previous period. For any page with falling clicks, ask: did position drop, or just seasonal demand?</li>
+<li><strong>Minutes 25–30: Log it.</strong> Record what you changed and when. Without a change log you cannot tell what worked.</li>
+</ol>
+<p>Monthly, also review Core Web Vitals, Enhancements errors and new linking sites.</p>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<h3>Should I choose a Domain property or a URL-prefix property?</h3>
+<p>Choose a Domain property if you can add a DNS TXT record, because it covers every subdomain and both http and https in one view. Add URL-prefix properties later if you want a focused view of one section, such as a blog folder.</p>
+<h3>How long does Search Console take to show data?</h3>
+<p>Verification is instant, but reports fill in gradually after you add a new property. Expect a few days before the Performance report is useful, and longer for reports like Core Web Vitals that depend on real-user data.</p>
+<h3>What does Crawled – currently not indexed mean?</h3>
+<p>Google fetched the page but decided not to add it to the index for now. It is usually a quality or duplication signal, so improve the page, strengthen internal links to it, or merge it with a stronger page instead of repeatedly requesting indexing.</p>
+<h3>Does clicking Request Indexing guarantee my page will be indexed?</h3>
+<p>No. Request Indexing only asks Google to recrawl the URL sooner. Google still decides whether the page is worth indexing, and there is a daily quota on requests.</p>
+<h3>Is Search Console data the same as Google Analytics data?</h3>
+<p>No. Search Console reports what happens in Google Search before the click, such as impressions, clicks and position, while Google Analytics reports what visitors do on your site. The numbers will not match exactly because they measure different things.</p>
+
+<h2 id="conclusion">Conclusion: Make Search Console a Habit, Not a Panic Button</h2>
+<p>Most site owners only open Search Console when traffic drops. The ones who grow open it every week, pick one opportunity, ship one improvement and log it. Today, verify your Domain property and submit your sitemap. Next week, run the 30-minute routine and push your first page-2 keyword. If you run a local business, follow up with our <a href="/seo-for-small-business-guide/">SEO for small business guide</a> to connect these insights to leads and revenue.</p>

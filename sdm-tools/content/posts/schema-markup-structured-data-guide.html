@@ -1,0 +1,150 @@
+<!--SDM-META
+{
+  "title": "Schema Markup Guide: Structured Data for Beginners (JSON-LD)",
+  "slug": "schema-markup-structured-data-guide",
+  "category": "technical-seo",
+  "focus_keyword": "schema markup",
+  "excerpt": "Learn schema markup the simple way: JSON-LD basics, the types worth adding, a copy-ready Article example, FAQ and HowTo changes, and how to test it.",
+  "image_headline": "Schema Markup Made Simple",
+  "image_kicker": "STRUCTURED DATA",
+  "image_alt": "JSON-LD schema markup code example for structured data and Google rich results",
+  "tags": ["Schema markup", "Structured data", "JSON-LD", "Rich results", "Technical SEO", "WordPress SEO"],
+  "faq": [
+    {"q": "What is schema markup in SEO?", "a": "Schema markup is code, based on the Schema.org vocabulary, that describes the content of a page in a machine-readable way, such as an article, product, business or breadcrumb trail. It helps search engines understand the page and can make it eligible for rich results."},
+    {"q": "Is schema markup a ranking factor?", "a": "Google has said structured data is not a general ranking factor. Its value comes from helping Google understand your content and from making pages eligible for rich results, which can make listings more useful and visible."},
+    {"q": "Should I still use FAQPage schema after Google's 2023 change?", "a": "Since August 2023, Google shows FAQ rich results only for well-known, authoritative government and health websites. Other sites can still use accurate FAQPage markup to describe genuine FAQ content, but should not expect the expandable FAQ display in Google results."},
+    {"q": "Which format should I use: JSON-LD, Microdata or RDFa?", "a": "Use JSON-LD. Google supports all three, but recommends JSON-LD because it sits in a separate script block, is easier to add and maintain, and does not require changes to your visible HTML."},
+    {"q": "How do I test my schema markup?", "a": "Use Google's Rich Results Test to check eligibility for Google rich results, and the Schema Markup Validator at validator.schema.org to check general Schema.org syntax. After publishing, monitor the enhancement reports in Google Search Console."}
+  ]
+}
+SDM-META-->
+<p class="lead">Schema markup is structured data, written in the Schema.org vocabulary, that tells search engines exactly what a page contains: an article and its author, a product and its price, a business and its address. The easiest way to add it is JSON-LD, a small script block that sits in your page without changing what visitors see. This beginner's guide explains which schema types are worth your time, shows a working example, and walks you through testing it properly.</p>
+
+<div class="sdm-key-takeaways"><h2>Key Takeaways</h2><ul>
+<li>Use JSON-LD; it is Google's recommended format and the easiest to maintain.</li>
+<li>Start with the essentials: Organization, Article, BreadcrumbList, and LocalBusiness or Product depending on your site.</li>
+<li>FAQ rich results are limited to authoritative government and health sites since August 2023, and HowTo rich results have been retired; the markup itself is still valid Schema.org.</li>
+<li>Structured data must describe content that is actually visible on the page; misleading markup can lead to a manual action.</li>
+<li>Test every template with the Rich Results Test and the Schema Markup Validator, then monitor Search Console.</li>
+</ul></div>
+
+<h2 id="what-schema-markup-does">What Schema Markup Does (and Does Not Do)</h2>
+<p>Search engines are very good at reading text, but text is ambiguous. Is "Apple" a fruit or a company? Is "4.5" a rating, a price or a version number? Schema markup removes that guesswork by labelling facts explicitly. Schema.org is a shared vocabulary created by the major search engines, so the same labels work for Google, Bing and other systems that read structured data.</p>
+<h3>What you can expect</h3>
+<ul>
+<li><strong>Better understanding:</strong> Google's <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">introduction to structured data</a> explains that it uses markup to understand page content and to gather information about the web and the world.</li>
+<li><strong>Rich result eligibility:</strong> product prices and availability, review stars on eligible types, breadcrumbs, event dates and more can appear in search listings.</li>
+<li><strong>Clearer entities:</strong> Organization and Person markup help connect your brand, logo, social profiles and authors, which is also useful for AI systems that summarise information about your business. Our guide on <a href="/how-to-get-cited-by-chatgpt-perplexity-google-ai-mode/">getting cited by ChatGPT and Google AI Mode</a> explains why entity clarity matters.</li>
+</ul>
+<h3>What you should not expect</h3>
+<ul>
+<li>Structured data is not a general ranking boost; Google has said so directly.</li>
+<li>Valid markup does not guarantee a rich result. Google decides when to show them.</li>
+<li>Markup cannot rescue thin or unhelpful content.</li>
+</ul>
+
+<h2 id="json-ld-vs-microdata-vs-rdfa">JSON-LD vs Microdata vs RDFa</h2>
+<p>There are three ways to add Schema.org markup. Google supports all of them, but the choice affects how easy your life will be.</p>
+<table>
+<thead><tr><th>Format</th><th>How it works</th><th>Pros</th><th>Cons</th></tr></thead>
+<tbody>
+<tr><td>JSON-LD</td><td>A separate <code>&lt;script type="application/ld+json"&gt;</code> block</td><td>Recommended by Google; easy to add, edit and generate; no change to visible HTML</td><td>Must be kept in sync with visible content</td></tr>
+<tr><td>Microdata</td><td>Attributes such as <code>itemprop</code> added to HTML elements</td><td>Tied directly to visible content</td><td>Clutters templates; easy to break during redesigns</td></tr>
+<tr><td>RDFa</td><td>Attributes such as <code>property</code> added to HTML elements</td><td>Flexible, used in some CMSs</td><td>Same maintenance issues as Microdata; less common in SEO tooling</td></tr>
+</tbody>
+</table>
+<p>For almost every website, JSON-LD is the right answer. The rest of this guide uses it.</p>
+
+<h2 id="schema-types-worth-adding">The Schema Types Worth Adding First</h2>
+<p>Schema.org lists hundreds of types. You need only a handful. Browse the full vocabulary at <a href="https://schema.org/docs/schemas.html" target="_blank" rel="noopener">schema.org</a> when you need something specific, but start here:</p>
+<h3>Organization</h3>
+<p>Add once, usually on the homepage. Include <code>name</code>, <code>url</code>, <code>logo</code>, <code>contactPoint</code> and <code>sameAs</code> links to your official social and directory profiles. This helps Google associate your logo and profiles with your brand.</p>
+<h3>Article (or BlogPosting / NewsArticle)</h3>
+<p>For blog posts and guides. Key properties are <code>headline</code>, <code>image</code>, <code>datePublished</code>, <code>dateModified</code> and <code>author</code>, ideally a Person with a <code>url</code> pointing to their author page.</p>
+<h3>LocalBusiness</h3>
+<p>For businesses with a physical location or service area. Use the most specific subtype available, such as <code>Dentist</code>, <code>Restaurant</code> or <code>AutoRepair</code>, and include <code>address</code>, <code>telephone</code>, <code>openingHoursSpecification</code> and <code>geo</code> coordinates. Make sure the details match your Google Business Profile exactly; our <a href="/local-seo-google-business-profile-ranking-guide/">local SEO guide</a> explains why consistency matters. Note that Google does not show review stars for a LocalBusiness or Organization reviewing itself on its own site.</p>
+<h3>Product</h3>
+<p>For product pages. Include <code>name</code>, <code>image</code>, <code>description</code>, <code>sku</code> or <code>gtin</code>, <code>brand</code>, and an <code>offers</code> object with <code>price</code>, <code>priceCurrency</code> (for example INR or USD) and <code>availability</code>. Add <code>aggregateRating</code> only if genuine customer reviews are shown on the page. The <a href="/ecommerce-seo-guide-product-category-pages/">ecommerce SEO guide</a> covers product page structure in more detail.</p>
+<h3>BreadcrumbList</h3>
+<p>Describes where a page sits in your site hierarchy, such as Home &gt; Guides &gt; Technical SEO. In early 2025 Google stopped displaying breadcrumb trails in mobile search results while keeping them on desktop, but the markup still helps Google understand your site structure.</p>
+
+<h2 id="faq-and-howto-changes">What Changed With FAQ and HowTo Rich Results</h2>
+<p>For years, FAQPage and HowTo markup were popular shortcuts to bigger listings. That changed in August 2023:</p>
+<ul>
+<li><strong>FAQPage:</strong> Google now shows FAQ rich results only for well-known, authoritative government and health websites. For everyone else, the expandable questions no longer appear.</li>
+<li><strong>HowTo:</strong> Google first limited HowTo rich results to desktop and then removed them entirely in September 2023.</li>
+</ul>
+<p>Should you remove existing markup? Not necessarily. Google has said unused structured data does not cause problems. Accurate FAQPage markup that mirrors a genuine FAQ section on the page still describes your content in a machine-readable way, which may help other search engines and AI systems understand question-and-answer content. Do not, however, add FAQ markup to pages without a visible FAQ just to chase a display that no longer exists. Google has also retired other lesser-used rich result types over time, so check the current list of supported features before investing in a new markup type.</p>
+
+<h2 id="json-ld-example">A Copy-Ready JSON-LD Example</h2>
+<p>Here is a complete Article markup block for a blog post. Replace the values with your own and place it in the page's <code>&lt;head&gt;</code> or body.</p>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Register Your Business on Google Maps",
+  "image": ["https://www.example.com/images/google-maps-guide.webp"],
+  "datePublished": "2026-11-20T09:00:00+05:30",
+  "dateModified": "2026-12-01T10:30:00+05:30",
+  "author": {
+    "@type": "Person",
+    "name": "Priya Mehta",
+    "url": "https://www.example.com/authors/priya-mehta/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Example Media",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.example.com/logo.png"
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+<p>A few points to notice: dates use the ISO 8601 format with a time zone (here India Standard Time), the image is an absolute URL, and the author links to a real profile page. Every value should match what readers can see on the page.</p>
+
+<h2 id="adding-schema-in-wordpress">How to Add Schema Markup in WordPress</h2>
+<ol>
+<li><strong>Check what you already have.</strong> Popular SEO plugins such as Yoast SEO and Rank Math automatically output Organization, WebSite, Article and BreadcrumbList markup. WooCommerce adds Product markup. Run a page through the testing tools before adding anything.</li>
+<li><strong>Configure the plugin properly.</strong> Set your organisation name and logo, connect social profiles, and choose the correct default schema type for posts and pages.</li>
+<li><strong>Add LocalBusiness details</strong> through your SEO plugin's local settings or a dedicated local SEO add-on.</li>
+<li><strong>Add custom markup only where needed</strong>, for example through a custom HTML block or your theme's header, for types your plugin does not support.</li>
+<li><strong>Avoid duplicates.</strong> Themes, page builders and multiple plugins can each output their own markup. Two conflicting Organization or Product blocks confuse more than they help; keep one source of truth.</li>
+</ol>
+
+<blockquote class="sdm-pro-tip"><p><strong>Pro tip:</strong> Test templates, not just pages. Check one example of each template type, such as a blog post, a product, a category page and a location page. If the template is correct, every page using it is correct, and you will catch plugin conflicts before they spread across thousands of URLs.</p></blockquote>
+
+<h2 id="testing-and-monitoring">Testing and Monitoring Your Structured Data</h2>
+<p>Use two tools, because they answer different questions:</p>
+<table>
+<thead><tr><th>Tool</th><th>What it checks</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Rich Results Test</a></td><td>Whether a page is eligible for Google rich results, with errors and warnings</td><td>Before and after publishing any page with Google-supported types</td></tr>
+<tr><td>Schema Markup Validator (validator.schema.org)</td><td>General Schema.org syntax for all types, not just Google-supported ones</td><td>Checking types Google does not use for rich results, or general validity</td></tr>
+<tr><td>Google Search Console enhancement reports</td><td>Valid items, warnings and errors across your whole site over time</td><td>Ongoing monitoring after launch</td></tr>
+</tbody>
+</table>
+<h3>Common mistakes to fix</h3>
+<ul>
+<li>Marking up content that is not visible on the page, such as reviews that do not exist.</li>
+<li>Prices or availability in markup that differ from the page.</li>
+<li>Missing required properties flagged as errors in the Rich Results Test.</li>
+<li>Relative image URLs instead of absolute ones.</li>
+<li>Copying another site's markup and forgetting to change the values.</li>
+</ul>
+<p>Search Console's enhancement reports appear under the Shopping and Enhancements sections once Google detects supported markup. Our <a href="/on-page-seo-checklist/">on-page SEO checklist</a> includes structured data as a final pre-publish step.</p>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<h3>What is schema markup in SEO?</h3>
+<p>Schema markup is code, based on the Schema.org vocabulary, that describes the content of a page in a machine-readable way, such as an article, product, business or breadcrumb trail. It helps search engines understand the page and can make it eligible for rich results.</p>
+<h3>Is schema markup a ranking factor?</h3>
+<p>Google has said structured data is not a general ranking factor. Its value comes from helping Google understand your content and from making pages eligible for rich results, which can make listings more useful and visible.</p>
+<h3>Should I still use FAQPage schema after Google's 2023 change?</h3>
+<p>Since August 2023, Google shows FAQ rich results only for well-known, authoritative government and health websites. Other sites can still use accurate FAQPage markup to describe genuine FAQ content, but should not expect the expandable FAQ display in Google results.</p>
+<h3>Which format should I use: JSON-LD, Microdata or RDFa?</h3>
+<p>Use JSON-LD. Google supports all three, but recommends JSON-LD because it sits in a separate script block, is easier to add and maintain, and does not require changes to your visible HTML.</p>
+<h3>How do I test my schema markup?</h3>
+<p>Use Google's Rich Results Test to check eligibility for Google rich results, and the Schema Markup Validator at validator.schema.org to check general Schema.org syntax. After publishing, monitor the enhancement reports in Google Search Console.</p>
+
+<h2 id="conclusion">Conclusion: Start Small, Test Everything</h2>
+<p>Schema markup rewards accuracy, not volume. A few correct, well-maintained types do more than dozens of half-finished ones. Your next step: run your homepage, one blog post and one key product or service page through the Rich Results Test today. Note what is already there, fix any errors, and add the one missing type that best describes your business.</p>

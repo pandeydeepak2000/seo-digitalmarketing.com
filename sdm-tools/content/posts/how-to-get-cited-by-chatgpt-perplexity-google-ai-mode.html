@@ -1,0 +1,146 @@
+<!--SDM-META
+{
+  "title": "How to Get Cited by ChatGPT, Perplexity & Google AI Mode (2026)",
+  "slug": "how-to-get-cited-by-chatgpt-perplexity-google-ai-mode",
+  "category": "ai-search-geo",
+  "focus_keyword": "get cited by ChatGPT",
+  "excerpt": "A practical playbook to get cited by ChatGPT, Perplexity, Gemini and Google AI Mode: crawl access, entity clarity, answer-first content and tracking.",
+  "image_headline": "Get Cited by AI Answers",
+  "image_kicker": "AI SEARCH",
+  "image_alt": "Diagram showing how to get cited by ChatGPT, Perplexity and Google AI Mode with answer-first content",
+  "tags": ["ChatGPT search", "Perplexity", "Google AI Mode", "AI Overviews", "LLM visibility", "GEO"],
+  "faq": [
+    {"q": "How do I get my website cited by ChatGPT?", "a": "Allow OAI-SearchBot in robots.txt, make sure your pages are indexed in Bing, and publish clear, answer-first pages that state facts plainly. Brand mentions on trusted third-party sites also make it more likely ChatGPT finds and trusts you."},
+    {"q": "Do I need special optimization for Google AI Overviews and AI Mode?", "a": "Google says there are no extra technical requirements beyond being indexed and eligible to show a snippet in Search. Strong fundamentals, helpful content and clear structure are what make a page usable as a supporting link."},
+    {"q": "Does blocking GPTBot stop ChatGPT from citing me?", "a": "Not necessarily. GPTBot is OpenAI's training crawler, while OAI-SearchBot powers ChatGPT search results. You can block one and allow the other, but blocking OAI-SearchBot can keep your pages out of ChatGPT search answers."},
+    {"q": "How can I track traffic from ChatGPT and Perplexity in GA4?", "a": "Create a custom channel group or an exploration filtered on session source matching domains such as chatgpt.com, perplexity.ai, gemini.google.com and copilot.microsoft.com. ChatGPT also appends utm_source=chatgpt.com to many outbound links."},
+    {"q": "How long does it take to start appearing in AI answers?", "a": "There is no fixed timeline. Pages that are already indexed and well linked can appear quickly in retrieval-based answers, while building the brand mentions that shape how models describe you is a months-long effort."}
+  ]
+}
+SDM-META-->
+<p class="lead">To get cited by ChatGPT, Perplexity, Gemini, Copilot and Google AI Mode, you need three things: the AI system's crawler must be able to reach your page, the page must be indexed in the search engine that system retrieves from, and your content must state a clear, quotable answer from an entity the model already recognises. Below is a practical, platform-by-platform playbook you can work through in a few weeks, plus a way to measure whether it is working.</p>
+
+<div class="sdm-key-takeaways"><h2>Key Takeaways</h2><ul>
+<li>AI answer engines mostly cite pages they can retrieve in real time, so crawl access and indexing (Google and Bing) come first.</li>
+<li>Write answer-first: a direct, self-contained answer in the opening lines of each section is far easier for a model to lift and attribute.</li>
+<li>Entity clarity matters: consistent brand name, author profiles, Organization schema and matching third-party profiles help models connect facts to you.</li>
+<li>Brand mentions on trusted sites, forums and review platforms influence what models say about you, even without a link.</li>
+<li>Track AI referrals in GA4 with a dedicated channel group, and log prompts manually to monitor citations over time.</li>
+</ul></div>
+
+<h2 id="how-ai-answer-engines-choose-sources">How AI Answer Engines Choose Sources</h2>
+<p>Most modern AI assistants answer questions in two ways. Some of what they say comes from what the model learned during training. But when a product shows clickable citations, it is usually running a retrieval step: it sends one or more search queries to an index, pulls back a handful of pages, reads them, and writes an answer grounded in those pages. That retrieval step is where you can win a citation this month rather than waiting for the next model to be trained.</p>
+<p>This is why traditional SEO has not become irrelevant. If your page is not in the index the assistant searches, or it ranks too low to be retrieved, it cannot be cited. If you are new to this shift, our <a href="/generative-engine-optimization-geo-ai-ranking-blueprint-2026/">GEO blueprint</a> covers the broader strategy; this post focuses on the specific steps that lead to citations.</p>
+
+<h3>Where each platform gets its sources</h3>
+<table>
+<thead><tr><th>Platform</th><th>Main retrieval source</th><th>Crawler / control to check</th><th>What tends to help</th></tr></thead>
+<tbody>
+<tr><td>ChatGPT search</td><td>Third-party search providers (Bing is a key partner) plus OpenAI's own crawling</td><td>OAI-SearchBot (search), GPTBot (training)</td><td>Bing indexing, clear facts, brand mentions</td></tr>
+<tr><td>Perplexity</td><td>Its own index and live web search</td><td>PerplexityBot</td><td>Fresh, well-structured pages, specific data</td></tr>
+<tr><td>Google AI Overviews and AI Mode</td><td>Google Search index</td><td>Googlebot; standard snippet controls</td><td>Strong organic fundamentals, helpful content</td></tr>
+<tr><td>Gemini app</td><td>Google Search grounding</td><td>Googlebot; Google-Extended affects Gemini model use, not Search</td><td>Same as Google Search</td></tr>
+<tr><td>Microsoft Copilot</td><td>Bing index</td><td>Bingbot</td><td>Bing Webmaster Tools, IndexNow, clean markup</td></tr>
+</tbody>
+</table>
+
+<h2 id="step-1-open-the-door-to-ai-crawlers">Step 1: Open the Door to AI Crawlers</h2>
+<p>Many sites block AI crawlers by accident through security plugins, CDN bot rules or copy-pasted robots.txt files. Audit access before writing anything new.</p>
+<ol>
+<li><strong>Read your robots.txt.</strong> Look for rules targeting OAI-SearchBot, GPTBot, PerplexityBot, Bingbot and Googlebot. Decide deliberately: many publishers block training crawlers like GPTBot but allow search crawlers like OAI-SearchBot, because only the latter is tied to citations in ChatGPT search.</li>
+<li><strong>Check your firewall or CDN.</strong> Cloudflare and similar services offer one-click AI bot blocking. If it is on, confirm whether it is also blocking the search crawlers you want.</li>
+<li><strong>Test real fetches.</strong> Review server logs for these user agents. If you see requests returning 403 or challenge pages, the bot is being blocked even if robots.txt allows it.</li>
+<li><strong>Do not hide key content behind JavaScript.</strong> Many AI crawlers do not render JavaScript as fully as Googlebot. Make sure your main text is present in the initial HTML.</li>
+</ol>
+<p>On the Google side, the official guidance on <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener">AI features and your website</a> is clear: to be eligible as a supporting link in AI Overviews or AI Mode, a page must be indexed and eligible to show a snippet in Google Search. There is no separate AI tag to add. Note that the Google-Extended token controls whether your content is used for Gemini models; Google states it does not affect inclusion in Google Search, including AI features.</p>
+
+<h2 id="step-2-get-indexed-where-ai-looks">Step 2: Get Indexed Where AI Looks</h2>
+<p>Many SEO teams only watch Google Search Console. For AI visibility, Bing deserves equal attention, because Copilot runs on it and ChatGPT search draws on Bing among its providers.</p>
+<ul>
+<li><strong>Verify your site in Bing Webmaster Tools.</strong> You can import your properties from Google Search Console in a few clicks.</li>
+<li><strong>Submit your XML sitemap to both engines</strong> and fix any URLs flagged as excluded or not indexed.</li>
+<li><strong>Enable IndexNow.</strong> It lets you notify participating search engines, including Bing, the moment you publish or update a URL. Many WordPress SEO plugins and CDNs support it natively.</li>
+<li><strong>Use the URL Inspection tool</strong> in Google Search Console for your most important pages. It confirms whether Google has indexed the current version of the page.</li>
+<li><strong>Fix crawl waste.</strong> Thin tag archives, faceted URLs and parameter duplicates slow discovery of the pages you actually want cited. The <a href="/technical-seo-core-web-vitals-inp-crawl-budget-checklist-2026/">technical SEO and crawl budget checklist</a> covers this in depth.</li>
+</ul>
+<p>A quick sanity test: search Bing for <code>site:yourdomain.com</code> plus a distinctive phrase from a key page. If Bing does not return it, ChatGPT search and Copilot are unlikely to cite it either.</p>
+
+<h2 id="step-3-write-answer-first-content">Step 3: Write Answer-First Content Models Can Quote</h2>
+<p>When an assistant reads five pages to answer a question, it favours passages that answer the question cleanly, without needing the surrounding page for context. You can engineer that.</p>
+
+<h3>The answer-first pattern</h3>
+<p>Under every heading that maps to a real question, open with one or two sentences that fully answer it. Then expand with detail, examples and caveats. Compare these two openings for a section titled "How much does a GST registration cost in India?":</p>
+<ul>
+<li><strong>Weak:</strong> "Many entrepreneurs wonder about costs when starting their business journey, and there are several factors to consider."</li>
+<li><strong>Strong:</strong> "Registering for GST on the government GST portal has no government fee. You only pay if you hire a consultant or CA to file on your behalf."</li>
+</ul>
+<p>The strong version is a complete, verifiable claim a model can attribute to you. The weak version gives it nothing to cite.</p>
+
+<h3>Formatting that helps extraction</h3>
+<ul>
+<li>Use descriptive headings phrased the way people ask questions.</li>
+<li>Keep one idea per paragraph; avoid burying the answer in the fourth sentence.</li>
+<li>Use tables for comparisons and ordered lists for processes.</li>
+<li>Define terms explicitly: "X is a Y that does Z."</li>
+<li>Include specifics a model cannot get elsewhere: your prices, your process, your original data, your first-hand test results.</li>
+<li>Show a visible "last updated" date and actually update the content when facts change.</li>
+</ul>
+<p>The same structure helps with featured snippets in classic Google results, so you are not choosing between audiences. Our <a href="/on-page-seo-checklist/">on-page SEO checklist</a> shows how to apply it across a whole page.</p>
+
+<blockquote class="sdm-pro-tip"><p><strong>Pro tip:</strong> Ask ChatGPT or Perplexity your target question, then read the pages it cites. Note what each cited passage has in common: usually a direct definition, a concrete number from a credible source, or a step list. Make your version more specific, more current and more first-hand.</p></blockquote>
+
+<h2 id="step-4-build-entity-clarity">Step 4: Build Entity Clarity So Models Know Who You Are</h2>
+<p>Language models think in entities: people, organisations, products and places, and the relationships between them. If the web describes your brand inconsistently, models struggle to attach facts to you, and may attribute your work to a competitor or say nothing at all.</p>
+<ol>
+<li><strong>Pick one canonical brand name</strong> and use it everywhere: site header, social bios, directory listings, press mentions.</li>
+<li><strong>Write a clear About page</strong> that states what you do, where you operate, who runs the company and since when, in plain declarative sentences.</li>
+<li><strong>Add Organization schema</strong> with your logo, URL and <code>sameAs</code> links to your official profiles. See our <a href="/schema-markup-structured-data-guide/">schema markup guide</a> for a working example.</li>
+<li><strong>Create real author pages</strong> with credentials, experience and links to the author's other work. This supports E-E-A-T signals that Google's systems and AI models both pick up on.</li>
+<li><strong>Keep third-party profiles consistent:</strong> LinkedIn company page, Crunchbase, Google Business Profile, industry directories and, if you are notable enough, Wikidata.</li>
+</ol>
+<p>Example: a Pune-based CA firm that calls itself "Sharma &amp; Co", "Sharma and Associates" and "SharmaCA" across different sites is three weak entities. Consolidating to one name with consistent descriptions makes it one clear entity.</p>
+
+<h2 id="step-5-earn-brand-mentions">Step 5: Earn Brand Mentions Beyond Your Own Site</h2>
+<p>When someone asks an assistant "What is the best project management tool for small agencies?", the answer is shaped by what many independent sources say, not just by the vendor's own pages. Unlinked mentions still count, because models read text.</p>
+<ul>
+<li><strong>Get listed in comparison and "best of" articles</strong> in your niche. Pitch editors with genuine differentiators, not just a request.</li>
+<li><strong>Participate in communities</strong> such as Reddit, Quora, niche forums and LinkedIn discussions. Perplexity and ChatGPT frequently cite community threads. Contribute useful answers; overt self-promotion gets removed and damages trust.</li>
+<li><strong>Publish original data</strong> such as surveys, benchmarks or pricing indexes. Unique numbers get quoted by journalists and bloggers, and those quotes spread your brand name with a fact attached.</li>
+<li><strong>Collect reviews</strong> on platforms relevant to your market: Google, G2, Capterra, Trustpilot, or Justdial and IndiaMART for many Indian businesses.</li>
+<li><strong>Pursue editorial links</strong> as well; they help both classic rankings and AI retrieval. Our <a href="/white-hat-link-building-tier-1-editorial-backlinks-case-study/">white-hat link building case study</a> shows how to earn them without shortcuts.</li>
+</ul>
+
+<h2 id="platform-specific-tactics">Platform-Specific Tactics</h2>
+<h3>ChatGPT search</h3>
+<p>Allow OAI-SearchBot, prioritise Bing indexing, and make sure your title and opening paragraph describe the page accurately, because the assistant often decides whether to read a page based on that snippet.</p>
+<h3>Perplexity</h3>
+<p>Perplexity often cites many sources per answer and tends to favour pages with specific, current information. Keep data-heavy pages refreshed and clearly dated, and make tables readable as plain HTML.</p>
+<h3>Google AI Overviews and AI Mode</h3>
+<p>Google says the same best practices apply as for Search generally. In practice, pages that already rank well and cover the topic comprehensively, including related follow-up questions, are better positioned for the "query fan-out" style of searching AI Mode uses. Building topical depth with a cluster structure, gives Google more relevant pages to choose from.</p>
+
+<h2 id="track-ai-referrals-in-ga4">How to Track AI Referrals in GA4</h2>
+<p>AI citations do not always produce clicks, but when they do, you should see them. By default, GA4 lumps most AI traffic into "Referral", where it is easy to miss.</p>
+<ol>
+<li>In GA4, go to <strong>Admin &gt; Data display &gt; Channel groups</strong> and create a new channel group (copy the default one).</li>
+<li>Add a channel called <strong>AI Assistants</strong> with the condition: session source matches regex <code>chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai</code>.</li>
+<li>Drag the new channel <strong>above Referral</strong> so it is evaluated first, then save.</li>
+<li>Use the new channel group in <strong>Reports &gt; Acquisition &gt; Traffic acquisition</strong> and compare landing pages.</li>
+</ol>
+<p>ChatGPT adds <code>utm_source=chatgpt.com</code> to many links it shows, which makes that source easy to spot. Note that clicks from Google AI Overviews and AI Mode are reported as Google organic traffic, and Search Console includes them in the overall Web search data rather than a separate filter.</p>
+<h3>Manual citation monitoring</h3>
+<p>Analytics only shows clicks. To see citations, keep a simple spreadsheet of 20 to 50 priority prompts, run them monthly in each assistant, and record whether you are cited, mentioned without a link, or absent. Answers vary between sessions, so look for trends rather than single results. Paid AI visibility tools can automate this if your budget allows.</p>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<h3>How do I get my website cited by ChatGPT?</h3>
+<p>Allow OAI-SearchBot in robots.txt, make sure your pages are indexed in Bing, and publish clear, answer-first pages that state facts plainly. Brand mentions on trusted third-party sites also make it more likely ChatGPT finds and trusts you.</p>
+<h3>Do I need special optimization for Google AI Overviews and AI Mode?</h3>
+<p>Google says there are no extra technical requirements beyond being indexed and eligible to show a snippet in Search. Strong fundamentals, helpful content and clear structure are what make a page usable as a supporting link.</p>
+<h3>Does blocking GPTBot stop ChatGPT from citing me?</h3>
+<p>Not necessarily. GPTBot is OpenAI's training crawler, while OAI-SearchBot powers ChatGPT search results. You can block one and allow the other, but blocking OAI-SearchBot can keep your pages out of ChatGPT search answers.</p>
+<h3>How can I track traffic from ChatGPT and Perplexity in GA4?</h3>
+<p>Create a custom channel group or an exploration filtered on session source matching domains such as chatgpt.com, perplexity.ai, gemini.google.com and copilot.microsoft.com. ChatGPT also appends utm_source=chatgpt.com to many outbound links.</p>
+<h3>How long does it take to start appearing in AI answers?</h3>
+<p>There is no fixed timeline. Pages that are already indexed and well linked can appear quickly in retrieval-based answers, while building the brand mentions that shape how models describe you is a months-long effort.</p>
+
+<h2 id="conclusion">Conclusion: Start With Access, Then Earn Trust</h2>
+<p>Getting cited by AI assistants is not a trick; it is classic SEO discipline applied to a new reader. Make sure the crawlers can reach you, get indexed in both Google and Bing, write answers that can stand on their own, and build a brand that other sites talk about. Your next action: spend 30 minutes today checking robots.txt, your CDN bot settings and Bing Webmaster Tools. Fixing a single accidental block can do more for your AI visibility than a month of new content.</p>
