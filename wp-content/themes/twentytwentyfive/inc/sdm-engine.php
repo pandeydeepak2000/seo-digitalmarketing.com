@@ -591,3 +591,37 @@ add_action(
 	10,
 	3
 );
+
+/*
+ * Give every <h2> in a single post an id, so older posts (written before the
+ * redesign) also get the "On this page" table of contents and #anchor links.
+ */
+function sdm_heading_ids( $content ) {
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || false === stripos( $content, '<h2' ) ) {
+		return $content;
+	}
+	$used = array();
+	preg_match_all( '/\sid=["\']([^"\']+)["\']/i', $content, $existing );
+	foreach ( $existing[1] as $id ) {
+		$used[ $id ] = true;
+	}
+	return preg_replace_callback(
+		'/<h2(\s[^>]*)?>(.*?)<\/h2>/is',
+		function ( $m ) use ( &$used ) {
+			$attrs = isset( $m[1] ) ? $m[1] : '';
+			if ( preg_match( '/\sid\s*=/i', $attrs ) ) {
+				return $m[0];
+			}
+			$base = sanitize_title( wp_strip_all_tags( $m[2] ) );
+			$base = '' !== $base ? $base : 'section';
+			$id   = $base;
+			for ( $i = 2; isset( $used[ $id ] ); $i++ ) {
+				$id = $base . '-' . $i;
+			}
+			$used[ $id ] = true;
+			return '<h2' . $attrs . ' id="' . esc_attr( $id ) . '">' . $m[2] . '</h2>';
+		},
+		$content
+	);
+}
+add_filter( 'the_content', 'sdm_heading_ids', 20 );
